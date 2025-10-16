@@ -1,6 +1,25 @@
 import os
-
+from google.genai import types
 MAX_CHARS = 10000
+
+schema_get_file_content = types.FunctionDeclaration(
+    name="get_file_content",
+    description="Read the files' content in the specified file path, constrained to the working directory.",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        properties={
+            "working_directory": types.Schema(
+                type=types.Type.STRING,
+                description="The working directory. This is where the file should be. If it's not inside the working directory, the content can't be read",
+            ),
+            "file_path": types.Schema(
+                type=types.Type.STRING,
+                description="The file path. This is the path to the file which will be read, which is constrained to the working directory.",
+            ),
+        },
+    ),
+)
+
 
 def get_file_content(working_directory, file_path):
     try:
